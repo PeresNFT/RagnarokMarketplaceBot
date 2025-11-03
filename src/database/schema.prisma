@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Listing {
+  id          String   @id @default(cuid())
+  userId      String
+  itemName    String
+  quantity    Int
+  priceCash   Float?
+  priceZeny   Int?
+  type        String   // "sell" or "buy"
+  messageId   String?
+  createdAt   DateTime @default(now())
+}
+
+model Auction {
+  id              String   @id @default(cuid())
+  userId          String
+  itemName        String
+  quantity        Int
+  startingBidCash Float?
+  startingBidZeny Int?
+  buyoutCash      Float?   // Arremate imediato
+  buyoutZeny      Int?
+  duration        Int      // em horas
+  endsAt          DateTime
+  currentBidCash  Float?
+  currentBidZeny  Int?
+  currentBidderId String?
+  messageId       String?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+}
+
